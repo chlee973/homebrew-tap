@@ -1,6 +1,6 @@
 cask "kvpn" do
-  version "2.0.7"
-  sha256 "afd1c81ce8ce8befc4c034fdce0bfd761befa43a64c19618086739386779a62b"
+  version "2.0.8"
+  sha256 "6c2890dcc4fc373705bb08e448517bee63152c210e00464a9c80883ea43769e5"
 
   url "https://github.com/chlee973/kvpn/releases/download/v#{version}/KVPN.zip"
   name "KVPN"
