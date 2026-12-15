@@ -8,15 +8,16 @@ cask "kvpn" do
   homepage "https://github.com/chlee973/kvpn"
 
   depends_on formula: "openconnect"
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "KVPN.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/KVPN.app"],
-                   must_succeed: false
-  end
+  caveats <<~EOS
+    KVPN is ad-hoc signed (not Apple notarized).
+    If macOS blocks opening KVPN, run:
+      xattr -cr /Applications/KVPN.app
+    (Or install with: brew install --cask --no-quarantine chlee973/tap/kvpn)
+  EOS
 
   zap trash: [
     "~/.config/kvpn",
